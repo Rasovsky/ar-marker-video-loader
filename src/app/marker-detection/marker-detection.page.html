@@ -1,0 +1,22 @@
+<ion-content [fullscreen]="true" class="ar-content">
+  <!-- AR scene - fullscreen camera + marker detection -->
+  <a-scene
+    id="ar-scene"
+    embedded
+    arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false; detectionMode: mono; matrixCodeType: 3x3;"
+    vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true; precision: medium;"
+  >
+    <a-marker id="marker-hiro" type="pattern" url="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/data/data/patt.hiro" raycaster="objects: .clickable" emitevents="true">
+      <!-- invisible entity - we only need detection -->
+      <a-entity visible="false"></a-entity>
+    </a-marker>
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <!-- Overlay: show "detekováno" when marker is in view -->
+  <div class="ar-overlay" [class.detected]="markerDetected()">
+    <p class="hint" *ngIf="!markerDetected()">Naměřte na marker (Hiro)</p>
+    <p class="detected-label" *ngIf="markerDetected()">detekováno</p>
+  </div>
+</ion-content>

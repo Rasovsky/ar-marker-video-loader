@@ -3,12 +3,12 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'home',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
+    path: 'marker-detection',
+    loadChildren: () => import('./marker-detection/marker-detection.module').then( m => m.MarkerDetectionPageModule)
   },
   {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'marker-detection',
     pathMatch: 'full'
   },
 ];
